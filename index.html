@@ -92,6 +92,12 @@ footer span{color:var(--gold-2)}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+main > div.hikma-download-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#hikma-download-image{grid-column:1/-1;min-height:54px;border:1px solid rgba(201,162,39,.55);border-radius:16px;background:linear-gradient(180deg,#efd79c,#c9a227);color:#241a06;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 12px 26px -14px rgba(201,162,39,.95);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,filter .2s ease}
+#hikma-download-image:active{transform:scale(.99)}
+#hikma-download-image:hover{filter:brightness(1.04)}
+@media (prefers-reduced-motion:reduce){#hikma-download-image{transition:none}}
 </style>
 </head>
 <body>
@@ -234,6 +240,88 @@ function scheduleMidnight(){
 showDate();
 render(ITEMS[todayIndex()], false);
 scheduleMidnight();
+</script>
+<script>
+
+(function(){
+  var actionRow = document.querySelector('main > div');
+  if (!actionRow) return;
+  actionRow.classList.add('hikma-download-actions');
+  var button = document.createElement('button');
+  button.id = 'hikma-download-image';
+  button.type = 'button';
+  button.textContent = 'نزّل صورة';
+  actionRow.appendChild(button);
+
+  function roundedRect(ctx,x,y,w,h,r){
+    var radius=Math.min(r,w/2,h/2);
+    ctx.beginPath();ctx.moveTo(x+radius,y);ctx.arcTo(x+w,y,x+w,y+h,radius);ctx.arcTo(x+w,y+h,x,y+h,radius);ctx.arcTo(x,y+h,x,y,radius);ctx.arcTo(x,y,x+w,y,radius);ctx.closePath();
+  }
+  function wrapped(ctx,text,maxWidth){
+    var words=String(text||'').trim().split(/\s+/).filter(Boolean), lines=[], line='';
+    for(var i=0;i<words.length;i++){
+      var trial=line ? line+' '+words[i] : words[i];
+      if(line && ctx.measureText(trial).width>maxWidth){lines.push(line);line=words[i];}else{line=trial;}
+    }
+    if(line) lines.push(line);
+    return lines;
+  }
+  function status(message){
+    var el=document.querySelector('[role="status"]');
+    if(!el) return;
+    el.textContent=message;el.classList.add('show');
+    window.setTimeout(function(){el.classList.remove('show');},1900);
+  }
+  function drawImage(){
+    var canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
+    var ctx=canvas.getContext('2d');
+    if(!ctx) throw new Error('Canvas unavailable');
+    ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
+    var bg=ctx.createLinearGradient(0,0,0,1350);bg.addColorStop(0,'#0f2239');bg.addColorStop(1,'#0a1728');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+    var glow=ctx.createRadialGradient(540,10,15,540,20,720);glow.addColorStop(0,'rgba(29,58,94,.9)');glow.addColorStop(1,'rgba(29,58,94,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,1080,600);
+    var gold='#e6cd8b';
+    ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.globalAlpha=.82;ctx.beginPath();ctx.moveTo(370,120);ctx.lineTo(470,120);ctx.moveTo(610,120);ctx.lineTo(710,120);ctx.stroke();ctx.globalAlpha=1;
+    ctx.fillStyle=gold;ctx.beginPath();ctx.moveTo(540,88);ctx.lineTo(558,120);ctx.lineTo(540,152);ctx.lineTo(522,120);ctx.closePath();ctx.fill();
+    ctx.font='600 46px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';ctx.fillStyle=gold;ctx.fillText(document.querySelector('header h1')?.textContent.trim()||'حكمة اليوم',540,212,900);
+    var dateText=document.querySelector('header p')?.textContent.trim()||'';
+    if(dateText){ctx.font='28px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';ctx.fillStyle='#9fb0c4';ctx.fillText(dateText,540,268,900);}
+    roundedRect(ctx,72,324,936,904,34);var paper=ctx.createLinearGradient(0,324,0,1228);paper.addColorStop(0,'#fdfaf2');paper.addColorStop(1,'#f5ecd8');ctx.fillStyle=paper;ctx.fill();
+    roundedRect(ctx,88,340,904,872,26);ctx.strokeStyle='rgba(201,162,39,.42)';ctx.lineWidth=2;ctx.stroke();
+    var badge=document.querySelector('main section span')?.textContent.trim()||'حكمة';
+    roundedRect(ctx,430,382,220,62,31);ctx.fillStyle='rgba(201,162,39,.16)';ctx.fill();ctx.strokeStyle='rgba(201,162,39,.48)';ctx.lineWidth=2;ctx.stroke();
+    ctx.font='600 29px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';ctx.fillStyle='#7d5f10';ctx.fillText(badge,540,414,190);
+    var wisdom=document.querySelector('main section blockquote')?.textContent.trim()||'';
+    var textFont=72, lines=[];
+    for(;textFont>=42;textFont-=2){ctx.font='500 '+textFont+'px "Noto Naskh Arabic", "Amiri", "Scheherazade New", "Traditional Arabic", serif';lines=wrapped(ctx,wisdom,810);if(lines.length<=6)break;}
+    var lineHeight=Math.round(textFont*1.78), textY=570;
+    ctx.fillStyle='#132a45';
+    lines.forEach(function(line,index){ctx.fillText(line,540,textY+index*lineHeight,850);});
+    var source=document.querySelector('main section p')?.textContent.trim()||'';
+    if(source){
+      var ruleY=Math.min(1092,textY+Math.max(1,lines.length)*lineHeight+30);
+      var rule=ctx.createLinearGradient(290,0,790,0);rule.addColorStop(0,'rgba(201,162,39,0)');rule.addColorStop(.5,'#c9a227');rule.addColorStop(1,'rgba(201,162,39,0)');ctx.fillStyle=rule;ctx.fillRect(290,ruleY,500,3);
+      ctx.font='32px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';ctx.fillStyle='#7a663c';
+      var sourceLines=wrapped(ctx,source,790).slice(0,2);sourceLines.forEach(function(line,index){ctx.fillText(line,540,ruleY+54+index*48,820);});
+    }
+    return canvas;
+  }
+  button.addEventListener('click',async function(){
+    button.disabled=true;
+    try{
+      if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+      var canvas=drawImage();
+      var blob=await new Promise(function(resolve){canvas.toBlob(resolve,'image/png');});
+      if(!blob) throw new Error('PNG export unavailable');
+      var url=URL.createObjectURL(blob), link=document.createElement('a');
+      var stamp=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/[^0-9]/g,'');
+      link.href=url;link.download='hikma-'+stamp+'.png';document.body.appendChild(link);link.click();link.remove();
+      window.setTimeout(function(){URL.revokeObjectURL(url);},1500);
+      status('تم تنزيل الصورة PNG ✓');
+    }catch(error){status('مقدرتش أجهّز الصورة، جرّب تاني');}
+    finally{button.disabled=false;}
+  });
+})();
+
 </script>
 </body>
 </html>
