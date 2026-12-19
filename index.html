@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حكمة اليوم</title>
+<meta name="description" content="حكمة أو آية أو حديث جديد كل يوم، مع مصدره. تنفتح بسرعة من الموبايل.">
+<meta name="theme-color" content="#0e1f36">
+<meta property="og:title" content="حكمة اليوم">
+<meta property="og:description" content="حكمة أو آية أو حديث جديد كل يوم، مع مصدره.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1f36'/%3E%3Cpath d='M16 6l4 10-4 10-4-10z' fill='%23c9a227'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0e1f36; --navy-2:#0a1728; --cream:#fbf6ea; --gold:#c9a227; --gold-2:#e6cd8b;
+  --ink:#132a45; --muted:#9fb0c4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(115% 75% at 50% -8%, #1d3a5e 0%, rgba(29,58,94,0) 62%),
+    radial-gradient(90% 55% at 50% 108%, #17324f 0%, rgba(23,50,79,0) 66%),
+    linear-gradient(180deg,#0f2239,#0a1728);
+  color:var(--cream);
+  font-family:"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.wrap{width:100%;max-width:540px;display:flex;flex-direction:column;gap:16px}
+header{text-align:center}
+.orn{display:block;width:112px;height:22px;margin:0 auto 12px}
+h1{margin:0 0 6px;font-size:1.1rem;font-weight:600;letter-spacing:.08em;color:var(--gold-2)}
+.date{margin:0;font-size:.82rem;color:var(--muted);letter-spacing:.02em}
+
+.card{
+  position:relative;text-align:center;color:var(--ink);
+  padding:36px 24px 28px;border-radius:24px;
+  background:linear-gradient(180deg,#fdfaf2,#f5ecd8);
+  box-shadow:0 22px 46px -22px rgba(0,0,0,.75), 0 0 0 1px rgba(201,162,39,.45) inset;
+  overflow:hidden;
+}
+.card::after{
+  content:"";position:absolute;inset:9px;border-radius:17px;
+  border:1px solid rgba(201,162,39,.30);pointer-events:none;
+}
+.badge{
+  display:inline-block;margin-bottom:20px;padding:5px 14px;border-radius:999px;
+  font-size:.72rem;letter-spacing:.16em;font-weight:600;
+  color:#7d5f10;background:rgba(201,162,39,.15);border:1px solid rgba(201,162,39,.4);
+}
+blockquote{
+  margin:0;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New","Traditional Arabic","Times New Roman",serif;
+  font-size:clamp(1.35rem,5.6vw,1.85rem);line-height:2.05;font-weight:500;
+  word-break:normal;overflow-wrap:break-word;
+}
+.card[data-t="ayah"] blockquote{font-size:clamp(1.45rem,6.1vw,2rem);line-height:2.15}
+.rule{width:58px;height:2px;margin:22px auto 14px;background:linear-gradient(90deg,rgba(201,162,39,0),var(--gold),rgba(201,162,39,0))}
+.source{margin:0;font-size:.88rem;color:#7a663c;letter-spacing:.02em}
+.source:empty{display:none}
+
+.actions{display:flex;gap:12px}
+.btn{
+  flex:1;min-height:54px;border-radius:16px;border:1px solid transparent;
+  font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease,filter .2s ease;
+}
+.btn:active{transform:scale(.975)}
+.primary{background:linear-gradient(180deg,#efd79c,#c9a227);color:#241a06;box-shadow:0 12px 26px -14px rgba(201,162,39,.95)}
+.primary:hover{filter:brightness(1.04)}
+.ghost{background:rgba(251,246,234,.07);color:var(--cream);border-color:rgba(251,246,234,.24)}
+.more{
+  align-self:center;background:none;border:0;padding:6px 10px;cursor:pointer;
+  font-family:inherit;font-size:.88rem;color:#8fa2b8;
+  text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(143,162,184,.5);
+}
+footer{text-align:center;font-size:.74rem;line-height:1.9;color:#788a9f}
+footer span{color:var(--gold-2)}
+.fade{animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);
+  padding:11px 20px;border-radius:999px;background:rgba(251,246,234,.97);color:#132a45;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);transition:opacity .2s ease,transform .2s ease;z-index:9;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <svg class="orn" viewBox="0 0 112 22" aria-hidden="true" fill="none">
+      <path d="M2 11h32M78 11h32" stroke="#e6cd8b" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>
+      <circle cx="42" cy="11" r="2" fill="#e6cd8b"/>
+      <circle cx="70" cy="11" r="2" fill="#e6cd8b"/>
+      <path d="M56 1.5l6.2 9.5L56 20.5 49.8 11z" fill="#e6cd8b"/>
+    </svg>
+    <h1>حكمة اليوم</h1>
+    <p class="date" id="date"></p>
+  </header>
+
+  <section class="card" id="card" data-t="hikma" aria-live="polite">
+    <span class="badge" id="badge">حكمة</span>
+    <blockquote id="text"></blockquote>
+    <div class="rule"></div>
+    <p class="source" id="source"></p>
+  </section>
+
+  <div class="actions">
+    <button class="btn primary" id="share" type="button">مشاركة</button>
+    <button class="btn ghost" id="copy" type="button">نسخ النص</button>
+  </div>
+  <button class="more" id="other" type="button">جرّب حكمة تانية</button>
+  <footer>حكمة جديدة كل يوم مع نص الليل بتوقيت القاهرة<br><span>الآيات والأحاديث مكتوب مصدرها</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="text-align:center">فعّل الجافاسكريبت في المتصفح عشان تشوف حكمة اليوم.</p></noscript>
+
+<script>
+var ITEMS = [{"t":"hikma","x":"الصَّبرُ مفتاحُ الفَرَج.","s":"مثل عربي"},{"t":"ayah","x":"وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ","s":"سورة البقرة: ٤٥"},{"t":"hikma","x":"مَن جَدَّ وَجَد، ومَن زَرَعَ حَصَد.","s":"مثل عربي"},{"t":"hadith","x":"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى","s":"صحيح البخاري ١"},{"t":"hikma","x":"خيرُ الكلامِ ما قلَّ ودَلَّ.","s":"مثل عربي"},{"t":"ayah","x":"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ","s":"سورة البقرة: ١٥٢"},{"t":"hikma","x":"اليدُ الواحدةُ لا تُصفِّق.","s":"مثل عربي"},{"t":"hikma","x":"رُبَّ ضارَّةٍ نافعة.","s":"مثل عربي"},{"t":"ayah","x":"يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ","s":"سورة البقرة: ١٥٣"},{"t":"hikma","x":"لكلِّ جوادٍ كَبوة.","s":"مثل عربي"},{"t":"hadith","x":"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","s":"صحيح البخاري ١٣"},{"t":"hikma","x":"القناعةُ كنزٌ لا يَفنى.","s":"مثل عربي"},{"t":"ayah","x":"وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي لَعَلَّهُمْ يَرْشُدُونَ","s":"سورة البقرة: ١٨٦"},{"t":"hikma","x":"العلمُ نورٌ والجهلُ ظلام.","s":"حكمة"},{"t":"hikma","x":"الصديقُ وقتَ الضيق.","s":"مثل عربي"},{"t":"ayah","x":"وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ","s":"سورة آل عمران: ١٣٩"},{"t":"hikma","x":"في التأنّي السلامة، وفي العجلة الندامة.","s":"مثل عربي"},{"t":"hadith","x":"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","s":"صحيح البخاري ٥٠٢٧"},{"t":"hikma","x":"مَن سارَ على الدَّربِ وَصَل.","s":"مثل عربي"},{"t":"ayah","x":"الَّذِينَ قَالَ لَهُمُ النَّاسُ إِنَّ النَّاسَ قَدْ جَمَعُوا لَكُمْ فَاخْشَوْهُمْ فَزَادَهُمْ إِيمَانًا وَقَالُوا حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ","s":"سورة آل عمران: ١٧٣"},{"t":"hikma","x":"الجارُ قبلَ الدار.","s":"مثل عربي"},{"t":"hikma","x":"الطيورُ على أشكالها تَقَع.","s":"مثل عربي"},{"t":"ayah","x":"قُلْ لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا ۚ وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ","s":"سورة التوبة: ٥١"},{"t":"hikma","x":"ابنُ الوزِّ عَوّام.","s":"مثل عربي"},{"t":"hadith","x":"تَرَى الْمُؤْمِنِينَ فِي تَرَاحُمِهِمْ وَتَوَادِّهِمْ وَتَعَاطُفِهِمْ كَمَثَلِ الْجَسَدِ إِذَا اشْتَكَى عُضْوًا تَدَاعَى لَهُ سَائِرُ جَسَدِهِ بِالسَّهَرِ وَالْحُمَّى","s":"صحيح البخاري ٦٠١١"},{"t":"hikma","x":"الوقتُ كالسيفِ، إن لم تقطعه قطعك.","s":"حكمة"},{"t":"ayah","x":"يَا بَنِيَّ اذْهَبُوا فَتَحَسَّسُوا مِنْ يُوسُفَ وَأَخِيهِ وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ ۖ إِنَّهُ لَا يَيْأَسُ مِنْ رَوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ","s":"سورة يوسف: ٨٧"},{"t":"hikma","x":"اطلبِ العلمَ من المهدِ إلى اللحد.","s":"حكمة"},{"t":"hikma","x":"لا تُؤجِّل عملَ اليومِ إلى الغد.","s":"حكمة"},{"t":"ayah","x":"الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","s":"سورة الرعد: ٢٨"},{"t":"hikma","x":"ما حَكَّ جِلدَكَ مثلُ ظُفرِك.","s":"مثل عربي"},{"t":"hadith","x":"لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ","s":"صحيح البخاري ٦١١٤"},{"t":"hikma","x":"البابُ اللي ييجي منه الريح، سُدّه واستريح.","s":"مثل مصري"},{"t":"ayah","x":"وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِنْ كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ","s":"سورة إبراهيم: ٧"},{"t":"hikma","x":"القرشُ الأبيضُ لليومِ الأسود.","s":"مثل مصري"},{"t":"hikma","x":"الحركةُ بركة.","s":"حكمة"},{"t":"ayah","x":"مَنْ عَمِلَ صَالِحًا مِنْ ذَكَرٍ أَوْ أُنْثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُ حَيَاةً طَيِّبَةً ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُمْ بِأَحْسَنِ مَا كَانُوا يَعْمَلُونَ","s":"سورة النحل: ٩٧"},{"t":"hikma","x":"اعملْ كأنّك تعيشُ أبدًا، واعبدْ كأنّك تموتُ غدًا.","s":"حكمة"},{"t":"hadith","x":"مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لاَ يَذْكُرُ مَثَلُ الْحَىِّ وَالْمَيِّتِ","s":"صحيح البخاري ٦٤٠٧"},{"t":"hikma","x":"كن مع الله، ولا تُبالِ.","s":"حكمة"},{"t":"ayah","x":"فَتَعَالَى اللَّهُ الْمَلِكُ الْحَقُّ ۗ وَلَا تَعْجَلْ بِالْقُرْآنِ مِنْ قَبْلِ أَنْ يُقْضَىٰ إِلَيْكَ وَحْيُهُ ۖ وَقُلْ رَبِّ زِدْنِي عِلْمًا","s":"سورة طه: ١١٤"},{"t":"hikma","x":"لا خيرَ في قولٍ بلا عمل.","s":"حكمة"},{"t":"hikma","x":"كلُّ تأخيرةٍ فيها خيرة.","s":"مثل مصري"},{"t":"ayah","x":"وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ","s":"سورة العنكبوت: ٦٩"},{"t":"hikma","x":"العافيةُ تاجٌ على رؤوسِ الأصحّاء، لا يراه إلا المرضى.","s":"حكمة"},{"t":"hadith","x":"مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلاَّ عِزًّا وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلاَّ رَفَعَهُ اللَّهُ","s":"صحيح مسلم ٢٥٨٨"},{"t":"hikma","x":"مَن زَرَعَ المعروفَ حَصَدَ الشُّكر.","s":"حكمة"},{"t":"ayah","x":"وَتَوَكَّلْ عَلَى اللَّهِ ۚ وَكَفَىٰ بِاللَّهِ وَكِيلًا","s":"سورة الأحزاب: ٣"},{"t":"hikma","x":"القَردُ في عينِ أُمِّه غَزال.","s":"مثل عربي"},{"t":"hikma","x":"الجَمَلُ لا يرى حَدبَتَه.","s":"مثل عربي"},{"t":"ayah","x":"۞ قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ","s":"سورة الزمر: ٥٣"},{"t":"hikma","x":"اللي فات مات.","s":"مثل مصري"},{"t":"hadith","x":"مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ","s":"صحيح مسلم ٢٦٩٩"},{"t":"hikma","x":"العينُ بصيرةٌ واليدُ قصيرة.","s":"مثل عربي"},{"t":"ayah","x":"وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ ۚ إِنَّ الَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِي سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ","s":"سورة غافر: ٦٠"},{"t":"hikma","x":"مَن صَبَرَ ظَفِر.","s":"مثل عربي"},{"t":"hikma","x":"العلمُ يرفعُ بيتًا لا عِمادَ له، والجهلُ يهدمُ بيتَ العزِّ والشرف.","s":"أحمد شوقي"},{"t":"ayah","x":"وَلَا تَسْتَوِي الْحَسَنَةُ وَلَا السَّيِّئَةُ ۚ ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ","s":"سورة فصلت: ٣٤"},{"t":"hikma","x":"وما نيلُ المطالبِ بالتمنّي، ولكن تُؤخذُ الدنيا غِلابا.","s":"أحمد شوقي"},{"t":"hadith","x":"الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ ارْحَمُوا مَنْ فِي الأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ","s":"سنن الترمذي ١٩٢٤"},{"t":"hikma","x":"على قدرِ أهلِ العزمِ تأتي العزائم.","s":"المتنبي"},{"t":"ayah","x":"يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ ۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ","s":"سورة الحجرات: ١٣"},{"t":"hikma","x":"الأمُّ مدرسةٌ إذا أعددتَها، أعددتَ شعبًا طيّبَ الأعراق.","s":"حافظ إبراهيم"},{"t":"hikma","x":"إذا الشعبُ يومًا أرادَ الحياةَ، فلا بدَّ أن يستجيبَ القدر.","s":"أبو القاسم الشابي"},{"t":"ayah","x":"هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ","s":"سورة الرحمن: ٦٠"},{"t":"hikma","x":"وطني لو شُغلتُ بالخُلدِ عنه، نازعتني إليه في الخُلدِ نفسي.","s":"أحمد شوقي"},{"t":"hadith","x":"مَا شَيْءٌ أَثْقَلُ فِي مِيزَانِ الْمُؤْمِنِ يَوْمَ الْقِيَامَةِ مِنْ خُلُقٍ حَسَنٍ","s":"سنن الترمذي ٢٠٠٢"},{"t":"hikma","x":"الصبرُ صبران: صبرٌ على ما تكره، وصبرٌ عمّا تحب.","s":"حكمة"},{"t":"ayah","x":"وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا","s":"سورة الطلاق: ٣"},{"t":"hikma","x":"مَن كثُرَ كلامُه كثُرَ خطؤه.","s":"حكمة"},{"t":"hikma","x":"ابدأ بنفسك ثم بمن تعول.","s":"حكمة"},{"t":"ayah","x":"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا","s":"سورة الشرح: ٥"},{"t":"hikma","x":"القليلُ الدائمُ خيرٌ من الكثيرِ المنقطع.","s":"حكمة"},{"t":"hadith","x":"مِنْ حُسْنِ إِسْلاَمِ الْمَرْءِ تَرْكُهُ مَا لاَ يَعْنِيهِ","s":"سنن الترمذي ٢٣١٧"},{"t":"hikma","x":"خيرُ الأمورِ أوسطُها.","s":"حكمة"},{"t":"ayah","x":"إِنَّ مَعَ الْعُسْرِ يُسْرًا","s":"سورة الشرح: ٦"},{"t":"hikma","x":"اللسانُ لا عِظامَ له، ومع ذلك يَكسرُ العِظام.","s":"حكمة"},{"t":"hikma","x":"الدنيا ساعةٌ، فاجعلها طاعة.","s":"حكمة"},{"t":"ayah","x":"إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ","s":"سورة العصر: ٢"},{"t":"hikma","x":"رضا الناسِ غايةٌ لا تُدرَك.","s":"حكمة"},{"t":"hadith","x":"احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ، إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ","s":"سنن الترمذي ٢٥١٦"},{"t":"hikma","x":"الابتسامةُ لا تُكلِّفُ شيئًا، وتَفتحُ كلَّ شيء.","s":"حكمة"},{"t":"ayah","x":"إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ","s":"سورة العصر: ٣"},{"t":"hikma","x":"العجلةُ تُفسِدُ أكثرَ مما تُصلِح.","s":"حكمة"}];
+var AR = '٠١٢٣٤٥٦٧٨٩';
+function toAr(v){ return String(v).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+
+function cairoDay(){
+  var p = {};
+  var f = new Intl.DateTimeFormat('en-GB', {timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit'});
+  f.formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+  return Math.floor(Date.UTC(+p.year, +p.month - 1, +p.day) / 86400000);
+}
+function todayIndex(){ var n = cairoDay() % ITEMS.length; return (n + ITEMS.length) % ITEMS.length; }
+
+function bodyOf(it){
+  if (it.t === 'ayah') return '﴿' + it.x + '﴾';
+  return '«' + it.x + '»';
+}
+function typeLabel(t){ return t === 'ayah' ? 'آية' : (t === 'hadith' ? 'حديث' : 'حكمة'); }
+
+var card = document.getElementById('card');
+var textEl = document.getElementById('text');
+var badgeEl = document.getElementById('badge');
+var srcEl = document.getElementById('source');
+var toastEl = document.getElementById('toast');
+var current = null;
+var toastTimer = null;
+
+function render(it, animate){
+  current = it;
+  card.setAttribute('data-t', it.t);
+  badgeEl.textContent = typeLabel(it.t);
+  textEl.textContent = bodyOf(it);
+  srcEl.textContent = it.s || '';
+  if (animate){
+    card.classList.remove('fade');
+    void card.offsetWidth;
+    card.classList.add('fade');
+  }
+}
+
+function showDate(){
+  try{
+    document.getElementById('date').textContent =
+      new Intl.DateTimeFormat('ar-EG', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Africa/Cairo'}).format(new Date());
+  }catch(e){}
+}
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
+}
+
+function sharePayload(){
+  var it = current || ITEMS[todayIndex()];
+  return bodyOf(it) + '\n' + (it.s ? it.s + '\n' : '') + '\nحكمة اليوم\n' + location.href;
+}
+
+function copyText(t){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t);
+  }
+  return new Promise(function(res, rej){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+    ok ? res() : rej();
+  });
+}
+
+document.getElementById('copy').addEventListener('click', function(){
+  copyText(sharePayload()).then(function(){ toast('تم نسخ النص ✓'); }, function(){ toast('مقدرتش أنسخ، جرّب تاني'); });
+});
+
+document.getElementById('share').addEventListener('click', function(){
+  var payload = sharePayload();
+  if (navigator.share){
+    navigator.share({title:'حكمة اليوم', text: payload, url: location.href}).catch(function(){});
+    return;
+  }
+  copyText(payload).then(function(){ toast('تم نسخ النص للمشاركة ✓'); }, function(){ toast('مقدرتش أنسخ، جرّب تاني'); });
+});
+
+document.getElementById('other').addEventListener('click', function(){
+  if (ITEMS.length < 2) return;
+  var i = ITEMS.indexOf(current);
+  var j = i;
+  while (j === i) j = Math.floor(Math.random() * ITEMS.length);
+  render(ITEMS[j], true);
+});
+
+function scheduleMidnight(){
+  var now = new Date();
+  var cairoNow = new Date(now.toLocaleString('en-US', {timeZone:'Africa/Cairo'}));
+  var next = new Date(cairoNow);
+  next.setHours(24, 0, 5, 0);
+  var ms = next - cairoNow;
+  if (ms < 1000) ms = 1000;
+  setTimeout(function(){ render(ITEMS[todayIndex()], true); showDate(); scheduleMidnight(); }, ms);
+}
+
+showDate();
+render(ITEMS[todayIndex()], false);
+scheduleMidnight();
+</script>
+</body>
+</html>
