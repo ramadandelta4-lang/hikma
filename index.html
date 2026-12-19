@@ -17,6 +17,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
 body{
   min-height:100svh;
   display:flex;align-items:center;justify-content:center;
@@ -57,10 +58,11 @@ blockquote{
   font-family:"Noto Naskh Arabic","Amiri","Scheherazade New","Traditional Arabic","Times New Roman",serif;
   font-size:clamp(1.35rem,5.6vw,1.85rem);line-height:2.05;font-weight:500;
   word-break:normal;overflow-wrap:break-word;
+  text-wrap:balance;
 }
 .card[data-t="ayah"] blockquote{font-size:clamp(1.45rem,6.1vw,2rem);line-height:2.15}
 .rule{width:58px;height:2px;margin:22px auto 14px;background:linear-gradient(90deg,rgba(201,162,39,0),var(--gold),rgba(201,162,39,0))}
-.source{margin:0;font-size:.88rem;color:#7a663c;letter-spacing:.02em}
+.source{margin:0;font-size:.88rem;text-wrap:balance;color:#7a663c;letter-spacing:.02em}
 .source:empty{display:none}
 
 .actions{display:flex;gap:12px}
